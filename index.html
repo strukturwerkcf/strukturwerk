@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrukturWerk CF</title>
+  <meta
+    name="description"
+    content="StrukturWerk CF – Dokumentenservice, Prozessstruktur und organisatorische Unterstützung für Privatpersonen, Unternehmen und Relocation Sizilien → Deutschland."
+  />
+
+  <style>
+    :root{
+      --navy:#243447;
+      --bordeaux:#7b2e3a;
+      --rosebrown:#b08a82;
+      --beige:#ede2d6;
+      --sand:#f7f1ea;
+      --text:#1c1c1c;
+      --muted:#5f524a;
+      --line:#dccdc1;
+      --white:#ffffff;
+      --shadow:0 10px 28px rgba(36,52,71,.08);
+      --radius:22px;
+      --max:1180px;
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background:var(--sand);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    .container{
+      width:min(var(--max), calc(100% - 32px));
+      margin:0 auto;
+    }
+
+    .section{
+      padding:72px 0;
+    }
+
+    .section-head{
+      max-width:760px;
+      margin-bottom:28px;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:var(--bordeaux);
+      margin-bottom:10px;
+      font-weight:700;
+    }
+
+    h1,h2,h3,h4{
+      line-height:1.15;
+    }
+
+    h1{
+      font-size:clamp(34px, 5vw, 62px);
+      color:var(--navy);
+      margin-bottom:18px;
+    }
+
+    h2{
+      font-size:clamp(28px, 4vw, 42px);
+      color:var(--navy);
+      margin-bottom:14px;
+    }
+
+    h3{
+      font-size:22px;
+      color:var(--navy);
+      margin-bottom:10px;
+    }
+
+    p{
+      color:var(--muted);
+      font-size:16px;
+    }
+
+    .btn-row{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:28px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:0 18px;
+      border-radius:999px;
+      font-weight:700;
+      border:1px solid transparent;
+      transition:.2s ease;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      background:var(--navy);
+      color:var(--white);
+    }
+
+    .btn-primary:hover{
+      opacity:.92;
+      transform:translateY(-1px);
+    }
+
+    .btn-secondary{
+      background:var(--white);
+      color:var(--navy);
+      border-color:var(--line);
+    }
+
+    .btn-secondary:hover{
+      border-color:var(--bordeaux);
+      color:var(--bordeaux);
+    }
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(247,241,234,.92);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .header-inner{
+      min-height:84px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+    }
+
+    .brand img{
+      width:58px;
+      height:58px;
+      object-fit:contain;
+      border-radius:12px;
+      background:transparent;
+    }
+
+    .brand-text{
+      min-width:0;
+    }
+
+    .brand-title{
+      font-size:24px;
+      font-weight:700;
+      color:var(--navy);
+      white-space:nowrap;
+    }
+
+    .brand-title span{
+      color:var(--bordeaux);
+    }
+
+    .brand-sub{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:2px;
+    }
+
+    .nav{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .nav a{
+      font-size:14px;
+      font-weight:700;
+      color:var(--navy);
+      transition:.2s ease;
+    }
+
+    .nav a:hover{
+      color:var(--bordeaux);
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:76px 0 64px;
+      background:
+        radial-gradient(circle at top right, rgba(123,46,58,.12), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(36,52,71,.08), transparent 30%),
+        linear-gradient(180deg, #f6efe7 0%, #f7f1ea 100%);
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .hero-card,
+    .feature-card,
+    .info-card,
+    .form-card{
+      background:var(--white);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .hero-card{
+      padding:26px;
+    }
+
+    .hero-side{
+      display:grid;
+      gap:16px;
+    }
+
+    .mini-card{
+      border-radius:var(--radius);
+      padding:22px;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+
+    .mini-card.light{
+      background:var(--white);
+    }
+
+    .mini-card.dark{
+      background:var(--bordeaux);
+      color:var(--white);
+      border-color:rgba(123,46,58,.16);
+    }
+
+    .mini-card.dark h3,
+    .mini-card.dark p{
+      color:var(--white);
+    }
+
+    .icon-badge{
+      width:48px;
+      height:48px;
+      border-radius:14px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-size:22px;
+      margin-bottom:14px;
+      background:var(--beige);
+    }
+
+    .mini-card.dark .icon-badge{
+      background:rgba(255,255,255,.14);
+    }
+
+    .card-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:18px;
+      margin-top:26px;
+    }
+
+    .feature-card{
+      padding:22px;
+      transition:.2s ease;
+    }
+
+    .feature-card:hover{
+      transform:translateY(-3px);
+    }
+
+    .feature-card .icon-badge{
+      margin-bottom:12px;
+    }
+
+    .dark-section{
+      background:var(--navy);
+    }
+
+    .dark-section .eyebrow{
+      color:#dfc1c6;
+    }
+
+    .dark-section h2,
+    .dark-section h3{
+      color:var(--white);
+    }
+
+    .dark-section p{
+      color:rgba(255,255,255,.82);
+    }
+
+    .dark-grid .feature-card{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.08);
+      box-shadow:none;
+    }
+
+    .dark-grid .feature-card .icon-badge{
+      background:rgba(255,255,255,.12);
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns:.92fr 1.08fr;
+      gap:22px;
+      align-items:start;
+    }
+
+    .info-card{
+      padding:26px;
+    }
+
+    .list{
+      margin-top:14px;
+      display:grid;
+      gap:10px;
+    }
+
+    .list-item{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      color:var(--muted);
+    }
+
+    .list-item strong{
+      color:var(--navy);
+    }
+
+    .pricing-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .price-card{
+      background:var(--white);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+
+    .price{
+      font-size:32px;
+      font-weight:700;
+      color:var(--bordeaux);
+      margin:8px 0 12px;
+    }
+
+    .form-wrap{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:22px;
+      align-items:start;
+    }
+
+    .form-card{
+      padding:26px;
+      background:#fcf8f3;
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:7px;
+    }
+
+    .field-full{
+      grid-column:1 / -1;
+    }
+
+    label{
+      font-size:14px;
+      font-weight:700;
+      color:var(--navy);
+    }
+
+    input,
+    select,
+    textarea{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:var(--white);
+      min-height:48px;
+      padding:12px 14px;
+      font:inherit;
+      color:var(--text);
+      outline:none;
+      transition:.2s ease;
+    }
+
+    textarea{
+      min-height:120px;
+      resize:vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus{
+      border-color:var(--bordeaux);
+      box-shadow:0 0 0 4px rgba(123,46,58,.08);
+    }
+
+    .checkbox-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+    }
+
+    .check{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:var(--white);
+    }
+
+    .check input{
+      width:auto;
+      min-height:auto;
+      margin-top:3px;
+    }
+
+    .conditional{
+      display:none;
+      grid-column:1 / -1;
+      padding-top:4px;
+    }
+
+    .conditional.active{
+      display:grid;
+      gap:14px;
+    }
+
+    .upload-note{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .footer{
+      padding:28px 0 40px;
+      border-top:1px solid var(--line);
+    }
+
+    .footer-inner{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .footer p,
+    .footer a{
+      font-size:14px;
+    }
+
+    .footer a:hover{
+      color:var(--bordeaux);
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,
+      .split,
+      .form-wrap,
+      .card-grid,
+      .pricing-grid{
+        grid-template-columns:1fr;
+      }
+
+      .header-inner{
+        flex-direction:column;
+        align-items:flex-start;
+        padding:14px 0;
+      }
+
+      .nav{
+        justify-content:flex-start;
+      }
+    }
+
+    @media (max-width: 640px){
+      .section{
+        padding:56px 0;
+      }
+
+      .hero{
+        padding:54px 0 48px;
+      }
+
+      .form-grid,
+      .checkbox-grid{
+        grid-template-columns:1fr;
+      }
+
+      .brand-title{
+        font-size:21px;
+      }
+
+      .brand-sub{
+        font-size:12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="logo.png" alt="StrukturWerk CF Logo">
+        <div class="brand-text">
+          <div class="brand-title">StrukturWerk <span>CF</span></div>
+          <div class="brand-sub">Organisation · Dokumente · Prozessstruktur</div>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#privat">Privatkunden</a>
+        <a href="#unternehmen">Unternehmen</a>
+        <a href="#relocation">Relocation</a>
+        <a href="#ueber">Über mich</a>
+        <a href="#preise">Preise</a>
+        <a href="#anfrage">Anfrage</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <span class="eyebrow">StrukturWerk CF</span>
+          <h1>Struktur für Menschen, Dokumente und Prozesse.</h1>
+          <p>
+            StrukturWerk CF verbindet professionellen Dokumentenservice für Privatpersonen,
+            organisatorische Unterstützung für kleine Unternehmen und praktische Hilfe
+            bei administrativen Abläufen zwischen Sizilien und Deutschland.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#anfrage">Anfrage starten</a>
+            <a class="btn btn-secondary" href="#privat">Leistungen ansehen</a>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="mini-card light">
+            <div class="icon-badge">📄</div>
+            <h3>Dokumentenservice</h3>
+            <p>Bewerbungen, Lebensläufe, Behördenbriefe und Formularhilfe mit klarer Struktur und professioneller Aufbereitung.</p>
+          </div>
+
+          <div class="mini-card light">
+            <div class="icon-badge">🏢</div>
+            <h3>Unternehmen</h3>
+            <p>Praktische Unterstützung bei Prozessstruktur, Dokumentation, Organisation und administrativer Entlastung.</p>
+          </div>
+
+          <div class="mini-card dark">
+            <div class="icon-badge">🌍</div>
+            <h3>Sicilia → Germania</h3>
+            <p>Relocation Support in Deutsch und Italienisch für Menschen und Familien, die ihren Neustart organisieren möchten.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privat" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Privatkunden</span>
+          <h2>Dokumentenservice, klar und alltagstauglich.</h2>
+          <p>
+            Unterstützung für Menschen, die bei Bewerbungen, Lebensläufen, Behördenbriefen
+            oder Formularen eine strukturierte und verständliche Lösung benötigen.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="feature-card">
+            <div class="icon-badge">📝</div>
+            <h3>Bewerbungen</h3>
+            <p>Erstellung und Überarbeitung professioneller Bewerbungsunterlagen mit klarer Struktur, passender Formulierung und übersichtlicher Darstellung.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-badge">📚</div>
+            <h3>Lebensläufe</h3>
+            <p>Moderne, saubere und gut lesbare Lebensläufe mit verständlicher Aufbereitung von Ausbildung, Erfahrung und Fähigkeiten.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-badge">🏛️</div>
+            <h3>Behördenbriefe</h3>
+            <p>Unterstützung bei Schreiben an Jobcenter, Schulen, Vermieter, Institutionen oder andere Stellen, wenn Klarheit und Struktur gefragt sind.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="unternehmen" class="section dark-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Unternehmen</span>
+          <h2>Struktur und Übersicht für kleine Unternehmen.</h2>
+          <p>
+            Viele kleine Betriebe arbeiten engagiert, wachsen jedoch mit Abläufen, Dokumenten
+            und Zuständigkeiten oft ungleichmäßig. StrukturWerk CF unterstützt dabei,
+            Prozesse verständlich zu ordnen und praktikabler aufzustellen.
+          </p>
+        </div>
+
+        <div class="card-grid dark-grid">
+          <article class="feature-card">
+            <div class="icon-badge">🔎</div>
+            <h3>Prozessstruktur</h3>
+            <p>Analyse und Ordnung bestehender Arbeitsabläufe, damit Prozesse nicht nur laufen, sondern nachvollziehbar und belastbar werden.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-badge">⚠️</div>
+            <h3>Fehlerquellen erkennen</h3>
+            <p>Unklare Übergaben, doppelte Wege oder organisatorische Reibungsverluste sichtbar machen und praktikable Lösungen herausarbeiten.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-badge">🗂️</div>
+            <h3>Dokumentationsstruktur</h3>
+            <p>Ablagen, Informationsflüsse und Dokumentationslogik so strukturieren, dass der Arbeitsalltag ruhiger und effizienter wird.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="relocation" class="section">
+      <div class="container split">
+        <div class="info-card">
+          <span class="eyebrow">Relocation Support</span>
+          <h2>Sizilien → Deutschland</h2>
+          <p>
+            StrukturWerk CF unterstützt Menschen und Familien, die den Schritt
+            von Sizilien nach Deutschland organisieren möchten.
+          </p>
+
+          <div class="list">
+            <div class="list-item"><span>•</span><span><strong>Wohnung & Orientierung:</strong> erste Schritte und praktische Alltagsstruktur.</span></div>
+            <div class="list-item"><span>•</span><span><strong>Anmeldung & Behörden:</strong> Unterstützung bei organisatorischen Wegen und notwendigen Unterlagen.</span></div>
+            <div class="list-item"><span>•</span><span><strong>Versorgung & Alltag:</strong> Hilfe bei Strom, Gas, Arzt, Schule, Kita und Dokumentenlogik.</span></div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <span class="eyebrow">Italiano</span>
+          <h3>Supporto per il trasferimento</h3>
+          <p>
+            StrukturWerk CF offre supporto alle persone e alle famiglie che desiderano
+            trasferirsi dalla Sicilia alla Germania e organizzare i primi passi in modo chiaro.
+          </p>
+
+          <div class="list">
+            <div class="list-item"><span>•</span><span><strong>Casa e orientamento:</strong> supporto iniziale per organizzare il nuovo contesto.</span></div>
+            <div class="list-item"><span>•</span><span><strong>Registrazione e uffici:</strong> aiuto con documenti, pratiche e passaggi amministrativi.</span></div>
+            <div class="list-item"><span>•</span><span><strong>Vita quotidiana:</strong> supporto con luce, gas, medico, scuola, asilo e organizzazione generale.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ueber" class="section">
+      <div class="container split">
+        <div class="info-card">
+          <span class="eyebrow">Über mich</span>
+          <h2>Beruflicher Hintergrund</h2>
+          <p>
+            Struktur und Organisation sind für mich keine Theorie, sondern praktische Erfahrung
+            aus verschiedenen beruflichen Bereichen.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <p>
+            Als gelernte Bürokauffrau habe ich früh ein Gespür für klare Abläufe,
+            Dokumentation und verlässliche Kommunikation entwickelt.
+          </p>
+          <p style="margin-top:14px;">
+            Eine prägende Station war meine Tätigkeit im Umfeld einer Rechtsanwältin
+            und gesetzlichen Betreuerin, in der organisatorisch rund 50 Klientinnen
+            und Klienten begleitet wurden. Diese Arbeit verlangte Übersicht,
+            Diskretion, Fristenkontrolle und ein hohes Maß an Sorgfalt.
+          </p>
+          <p style="margin-top:14px;">
+            Im Anschluss war ich in der Disposition bei Gräwe tätig.
+            Dort gehörten Planung, Koordination, Abstimmung und strukturierte Problemlösung
+            im laufenden Betrieb zum Arbeitsalltag.
+          </p>
+          <p style="margin-top:14px;">
+            Aus diesen Erfahrungen ist StrukturWerk CF entstanden – mit dem Ziel,
+            Menschen und Unternehmen durch Übersicht, Struktur und praktikable Prozesse
+            konkret zu entlasten.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="preise" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Preise</span>
+          <h2>Erste Orientierung</h2>
+          <p>
+            Die genaue Preisgestaltung richtet sich nach Umfang, Aufwand und Ziel des Auftrags.
+            Diese Angaben dienen als erste Orientierung.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Dokumentenservice</h3>
+            <div class="price">ab 15 €</div>
+            <p>z. B. Formularhilfe, kurze Schreiben oder einfache Strukturierung von Unterlagen.</p>
+          </article>
+
+          <article class="price-card">
+            <h3>Lebenslauf / Bewerbung</h3>
+            <div class="price">ab 20–30 €</div>
+            <p>je nach Umfang der Daten, Vorlagen, Stellenbezug und gewünschter Ausarbeitung.</p>
+          </article>
+
+          <article class="price-card">
+            <h3>Unternehmen / Relocation</h3>
+            <div class="price">individuell</div>
+            <p>größere Vorhaben werden nach Umfang, Ziel und Betreuungsbedarf gesondert kalkuliert.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="anfrage" class="section">
+      <div class="container form-wrap">
+        <div class="info-card">
+          <span class="eyebrow">Anfrage</span>
+          <h2>Strukturiert anfragen</h2>
+          <p>
+            Das Formular passt sich je nach Bereich an, damit nur die Felder sichtbar sind,
+            die für dein Anliegen wirklich relevant sind.
+          </p>
+          <div class="list">
+            <div class="list-item"><span>•</span><span>Für <strong>Bewerbung</strong> erscheinen Felder zu Ausbildung, Berufserfahrung und Unterlagen.</span></div>
+            <div class="list-item"><span>•</span><span>Für <strong>Behördenbriefe</strong> stehen Behörde, Thema und vorhandene Dokumente im Fokus.</span></div>
+            <div class="list-item"><span>•</span><span>Für <strong>Unternehmen</strong> geht es um Branche, Größe und organisatorische Herausforderungen.</span></div>
+            <div class="list-item"><span>•</span><span>Für <strong>Relocation</strong> werden Wohnort, Zielort und gewünschte Unterstützung abgefragt.</span></div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form action="https://formspree.io/f/mjgajkew" method="POST" enctype="multipart/form-data">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Name</label>
+                <input name="name" id="name" type="text" placeholder="Vor- und Nachname">
+              </div>
+
+              <div class="field">
+                <label for="contact">E-Mail oder Telefonnummer</label>
+                <input name="contact" id="contact" type="text" placeholder="Kontaktmöglichkeit">
+              </div>
+
+              <div class="field field-full">
+                <label for="service">Bereich auswählen</label>
+                <select name="service" id="service">
+                  <option value="">Bitte auswählen</option>
+                  <option value="bewerbung">Bewerbung</option>
+                  <option value="behoerde">Behördenbrief</option>
+                  <option value="formular">Formularhilfe</option>
+                  <option value="unternehmen">Unternehmen</option>
+                  <option value="relocation">Relocation</option>
+                </select>
+              </div>
+
+              <div id="bewerbungFields" class="conditional">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="geburtsdatum">Geburtsdatum</label>
+                    <input name="geburtsdatum" id="geburtsdatum" type="text" placeholder="TT.MM.JJJJ">
+                  </div>
+
+                  <div class="field">
+                    <label for="adresse">Adresse</label>
+                    <input name="adresse" id="adresse" type="text" placeholder="Straße, Hausnummer, Ort">
+                  </div>
+
+                  <div class="field">
+                    <label for="schulisch">Schulische Ausbildung</label>
+                    <input name="schulische_ausbildung" id="schulisch" type="text" placeholder="z. B. Realschulabschluss, Fachabitur">
+                  </div>
+
+                  <div class="field">
+                    <label for="praktisch">Berufsausbildung / praktische Erfahrung</label>
+                    <input name="praktische_erfahrung" id="praktisch" type="text" placeholder="z. B. Bürokauffrau, Verkauf, Lager">
+                  </div>
+
+                  <div class="field field-full">
+                    <label for="berufserfahrung">Berufserfahrung</label>
+                    <textarea name="berufserfahrung" id="berufserfahrung" placeholder="Bitte kurz bisherige Tätigkeiten, Aufgaben oder Stationen beschreiben"></textarea>
+                  </div>
+
+                  <div class="field field-full">
+                    <label for="bewerbungsdocs">Unterlagen hochladen (optional)</label>
+                    <input name="bewerbungsunterlagen" id="bewerbungsdocs" type="file" multiple>
+                    <div class="upload-note">z. B. alter Lebenslauf, Zeugnisse, vorhandene Bewerbung, Stellenanzeige</div>
+                  </div>
+
+                  <div class="field field-full">
+                    <label for="perso">Foto vom Personalausweis (optional, nur falls wirklich benötigt)</label>
+                    <input name="perso_dokument" id="perso" type="file" accept="image/*,.pdf">
+                  </div>
+                </div>
+              </div>
+
+              <div id="behoerdeFields" class="conditional">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="behoerde">Behörde / Stelle</label>
+                    <input name="behoerde" id="behoerde" type="text" placeholder="z. B. Jobcenter, Schule, Vermieter">
+                  </div>
+
+                  <div class="field">
+                    <label for="frist-behoerde">Frist</label>
+                    <input name="frist_behoerde" id="frist-behoerde" type="text" placeholder="z. B. bis 15.04.2026">
+                  </div>
+
+                  <div class="field field-full">
+                    <label for="thema-behoerde">Worum geht es?</label>
+                    <textarea name="thema_behoerde" id="thema-behoerde" placeholder="Bitte Anliegen kurz beschreiben"></textarea>
+                  </div>
+
+                  <div class="field field-full">
+                    <label for="behoerdendoc">Vorhandene Dokumente (optional)</label>
+                    <input name="behoerden_dokumente" id="behoerdendoc" type="file" multiple>
+                  </div>
+                </div>
+              </div>
+
+              <div id="formularFields" class="conditional">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="formularart">Art des Formulars</label>
+                    <input name="formularart" id="formularart" type="text" placeholder="z. B. Antrag, Bescheinigung, Formular">
+                  </div>
+
+                  <div class="field">
+                    <label for="institution">Behörde / Institution</label>
+                    <input name="institution" id="institution" type="text" placeholder="z. B. Jobcenter, Stadt, Schule">
+                  </div>
+
+                  <div class="field field-full">
+                    <label for="formulardoc">Dokument hochladen (optional)</label>
+                    <input name="formular_dokumente" id="formulardoc" type="file" multiple>
+                  </div>
+                </div>
+              </div>
+
+              <div id="unternehmenFields" class="conditional">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="firmenname">Unternehmen</label>
+                    <input name="unternehmen" id="firmenname" type="text" placeholder="Unternehmensname">
+                  </div>
+
+                  <div class="field">
+                    <label for="branche">Branche</label>
+                    <input name="branche" id="branche" type="text" placeholder="z. B. Handwerk, Büro, Einzelhandel">
+                  </div>
+
+                  <div class="field">
+                    <label for="mitarbeiter">Mitarbeiterzahl</label>
+                    <input name="mitarbeiterzahl" id="mitarbeiter" type="text" placeholder="z. B. 3, 8, 15">
+                  </div>
+
+                  <div class="field">
+                    <label for="ziel">Ziel / Schwerpunkt</label>
+                    <input name="ziel" id="ziel" type="text" placeholder="z. B. Abläufe ordnen, Dokumentation verbessern">
+                  </div>
+
+                  <div class="field field-full">
+                    <label for="problem">Aktuelles organisatorisches Problem</label>
+                    <textarea name="organisatorisches_problem" id="problem" placeholder="Bitte kurz beschreiben, wo aktuell Unklarheiten, Fehlerquellen oder Belastungen entstehen"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div id="relocationFields" class="conditional">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="wohnort">Aktueller Wohnort</label>
+                    <input name="aktueller_wohnort" id="wohnort" type="text" placeholder="z. B. Catania, Palermo">
+                  </div>
+
+                  <div class="field">
+                    <label for="zielort">Zielort in Deutschland</label>
+                    <input name="zielort_deutschland" id="zielort" type="text" placeholder="z. B. Hagen, Dortmund">
+                  </div>
+
+                  <div class="field">
+                    <label for="familie">Familiengröße</label>
+                    <input name="familiengroesse" id="familie" type="text" placeholder="z. B. 1 Person, Paar, Familie mit Kind">
+                  </div>
+
+                  <div class="field">
+                    <label for="zeitpunkt">Geplanter Zeitpunkt</label>
+                    <input name="zeitpunkt_umzug" id="zeitpunkt" type="text" placeholder="z. B. Sommer 2026">
+                  </div>
+
+                  <div class="field field-full">
+                    <label>Unterstützung benötigt bei</label>
+                    <div class="checkbox-grid">
+                      <label class="check"><input name="relocation_wohnung" type="checkbox"> <span>Wohnung</span></label>
+                      <label class="check"><input name="relocation_anmeldung" type="checkbox"> <span>Anmeldung</span></label>
+                      <label class="check"><input name="relocation_strom_gas" type="checkbox"> <span>Strom / Gas</span></label>
+                      <label class="check"><input name="relocation_krankenversicherung" type="checkbox"> <span>Krankenversicherung</span></label>
+                      <label class="check"><input name="relocation_arzt" type="checkbox"> <span>Arzt</span></label>
+                      <label class="check"><input name="relocation_schule_kita" type="checkbox"> <span>Schule / Kindergarten</span></label>
+                      <label class="check"><input name="relocation_dokumente" type="checkbox"> <span>Dokumente</span></label>
+                      <label class="check"><input name="relocation_orientierung" type="checkbox"> <span>Allgemeine Orientierung</span></label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field field-full">
+                <label for="nachricht">Kurze Beschreibung</label>
+                <textarea name="nachricht" id="nachricht" placeholder="Beschreibe dein Anliegen kurz und verständlich"></textarea>
+              </div>
+
+              <div class="field field-full">
+                <label class="check">
+                  <input name="datenschutz_zustimmung" type="checkbox" required>
+                  <span>Ich stimme zu, dass meine Daten zur Bearbeitung meiner Anfrage verarbeitet werden.</span>
+                </label>
+              </div>
+
+              <div class="field field-full">
+                <button type="submit" class="btn btn-primary">Anfrage absenden</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>StrukturWerk CF</strong> · Organisation · Dokumente · Prozessstruktur</p>
+      <p>
+        <a href="mailto:christinfuller29@gmail.com">christinfuller29@gmail.com</a><br>
+        <a href="impressum.html">Impressum</a> ·
+        <a href="datenschutz.html">Datenschutz</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const serviceSelect = document.getElementById("service");
+    const sections = {
+      bewerbung: document.getElementById("bewerbungFields"),
+      behoerde: document.getElementById("behoerdeFields"),
+      formular: document.getElementById("formularFields"),
+      unternehmen: document.getElementById("unternehmenFields"),
+      relocation: document.getElementById("relocationFields")
+    };
+
+    function hideAllConditionalSections() {
+      Object.values(sections).forEach(section => {
+        section.classList.remove("active");
+      });
+    }
+
+    serviceSelect.addEventListener("change", function () {
+      hideAllConditionalSections();
+      const selected = this.value;
+      if (sections[selected]) {
+        sections[selected].classList.add("active");
+      }
+    });
+  </script>
+</body>
+</html>
